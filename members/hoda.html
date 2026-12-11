@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoda Mohammed | Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #090A0F;
+      color: #f3f5f8;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.65;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 18, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #9CA3AF;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links .back-team {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #F3D078;
+    }
+
+    .nav-links .back-team:hover {
+      background: rgba(99, 102, 241, 0.28);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E5E7EB;
+      font-size: 0.85rem;
+      margin-bottom: 26px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.5fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: #9CA3AF;
+    }
+
+    .hero-sub {
+      color: #9CA3AF;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub strong {
+      color: #F8FAFC;
+    }
+
+    .hero-bio {
+      color: #E5E7EB;
+      font-size: 1rem;
+      max-width: 650px;
+      margin-bottom: 26px;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: #13151D;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: #9CA3AF;
+      margin-top: 2px;
+    }
+
+    /* Avatar */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-ring {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #D4AF37, #F3D078);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(99, 102, 241, 0.25);
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #272A38 0%, #13151D 75%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar-caption {
+      font-size: 0.85rem;
+      color: #9CA3AF;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: #9CA3AF;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    /* Grids & Cards */
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #13151D;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(243, 208, 120, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: #F3D078;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #9CA3AF;
+      font-size: 0.94rem;
+    }
+
+    /* Tags / Chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chips span {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #E5E7EB;
+    }
+
+    .stack-chips span {
+      padding: 7px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-left: 18px;
+      color: #E5E7EB;
+      font-size: 0.94rem;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #F3D078;
+      font-weight: bold;
+    }
+
+    /* Languages */
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .lang-row strong {
+      color: #ffffff;
+      font-size: 0.98rem;
+    }
+
+    .lang-row span {
+      font-size: 0.82rem;
+      color: #F3D078;
+      background: rgba(212, 175, 55, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .muted {
+      font-size: 0.85rem;
+      color: #9CA3AF;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 28px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #9CA3AF;
+      font-size: 0.88rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-bio {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .three-grid,
+      .two-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-inner {
+        justify-content: center;
+      }
+    }
+  
+    .back-team-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 9999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F3D078 !important;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .back-team-btn:hover {
+      background: linear-gradient(135deg, #D4AF37, #F3D078);
+      color: #090A0F !important;
+      transform: translateY(-1px);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">&lt;hoda.dev /&gt;</a>
+
+      <nav class="nav-links">
+        <a href="#chapter">Current Chapter</a>
+        <a href="#projects">Projects</a>
+        <a href="#love-hate">Love &amp; Hate</a>
+        <a href="#stack">Skills &amp; Languages</a>
+        <a href="#top" class="back-team" title="Links to index.html in your project folder">Team Page</a>
+              <a href="../index.html#team" class="back-team-btn">&larr; Back to Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- Status Pill -->
+    <div class="status-pill">
+      <span class="dot"></span>
+      <span>Data Science &amp; AI Student • Open to Learning &amp; Projects</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          Hoda Mohammed
+        </h1>
+
+        <p class="hero-sub">
+          Also known as <strong>Hoda</strong> • Data Science Student • Egypt
+        </p>
+
+        <p class="hero-bio">
+          Data Science student at Helwan International Technological University, exploring
+          Python, C++, HTML/CSS, Machine Learning, Expert Systems, and Databases.
+          I enjoy breaking down ideas step by step and turning data and code into clean,
+          structured solutions.
+        </p>
+
+        <!-- Quick Stats -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num">DS</div>
+            <div class="stat-label">DATA SCIENCE</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">2</div>
+            <div class="stat-label">LANGUAGES</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">TEAM</div>
+            <div class="stat-label">COLLABORATION</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">B1/B2</div>
+            <div class="stat-label">ENGLISH LEVEL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Avatar Card -->
+      <div class="hero-visual">
+        <div class="avatar-ring">
+          <div class="avatar-placeholder" aria-label="Hoda Mohammed Profile Avatar">
+            <svg width="118" height="118" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="avatarGrad" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#F3D078" />
+                </linearGradient>
+              </defs>
+              <circle cx="60" cy="44" r="22" fill="url(#avatarGrad)" fill-opacity="0.88" />
+              <path d="M22 104C22 83.0132 39.0132 68 60 68C80.9868 68 98 83.0132 98 104" fill="url(#avatarGrad)" fill-opacity="0.72" />
+            </svg>
+          </div>
+        </div>
+        <div class="avatar-caption">Hoda Mohammed • Data &amp; Web</div>
+      </div>
+    </section>
+
+    <!-- How Life Is Going Right Now -->
+    <section id="chapter" class="section">
+      <div class="section-label">01 // STATUS</div>
+      <h2 class="section-heading">How Life Is Going Right Now</h2>
+
+      <div class="three-grid">
+        <article class="card">
+          <h3>Data Science Studies</h3>
+          <p>
+            Studying Data Science at Helwan International Technological University —
+            covering AI, Expert Systems, Machine Learning, Databases, and Data Visualization.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Building &amp; Practicing</h3>
+          <p>
+            Practicing Python, C++, and HTML/CSS hands-on, working on data queries,
+            visualization charts, and structured study notes.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Team &amp; Projects</h3>
+          <p>
+            Collaborating on group database and web team tasks, focusing on clean
+            organization, clear structure, and reliable integration.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects & Experience -->
+    <section id="projects" class="section">
+      <div class="section-label">02 // WORK &amp; BUILD</div>
+      <h2 class="section-heading">Projects &amp; Experience</h2>
+
+      <div class="two-grid">
+        <article class="card">
+          <div class="card-tag">WEB &amp; TEAM PROJECT</div>
+          <h3>Team Landing Page &amp; Portfolio</h3>
+          <p>
+            Designed and structured the team landing page and personal profile cards so
+            every member's page connects cleanly in one shared project folder.
+          </p>
+          <div class="chips">
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>UI Layout</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">DATABASES &amp; SQL</div>
+          <h3>Products Table &amp; Query Report</h3>
+          <p>
+            Prepared structured database queries and analytical breakdowns centered on
+            the Products table as part of a collaborative university database report.
+          </p>
+          <div class="chips">
+            <span>SQL</span>
+            <span>Databases</span>
+            <span>Data Analysis</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">DATA VISUALIZATION</div>
+          <h3>Matplotlib Charts &amp; Trend Analysis</h3>
+          <p>
+            Built customized bar charts, sorted numerical series, and explored linear
+            regression trends in Python using Matplotlib.
+          </p>
+          <div class="chips">
+            <span>Python</span>
+            <span>Matplotlib</span>
+            <span>Regression</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">AI &amp; EXPERT SYSTEMS</div>
+          <h3>Search Algorithms &amp; Inference</h3>
+          <p>
+            Worked through graph search methods (BFS, DFS, UCS), Backward Chaining
+            concepts, and supervised/unsupervised machine learning fundamentals.
+          </p>
+          <div class="chips">
+            <span>AI</span>
+            <span>Expert Systems</span>
+            <span>ML Basics</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- What I Love & What I Hate -->
+    <section id="love-hate" class="section">
+      <div class="section-label">03 // PREFERENCES</div>
+      <h2 class="section-heading">What I Love &amp; What I Hate</h2>
+
+      <div class="two-grid">
+        <article class="card love-card">
+          <h3>Things I Love</h3>
+          <ul class="clean-list">
+            <li>Clear step-by-step explanations and structured notes</li>
+            <li>Clean formatting, neat tables, and organized code</li>
+            <li>Understanding how algorithms and data work behind the scenes</li>
+            <li>Smooth teamwork when everyone follows clear rules</li>
+          </ul>
+        </article>
+
+        <article class="card hate-card">
+          <h3>Things I Hate</h3>
+          <ul class="clean-list">
+            <li>Messy file names and broken links at the last minute</li>
+            <li>Confusing or vague instructions without clear steps</li>
+            <li>Sudden environment or cache errors right before presenting</li>
+            <li>Rushed, unorganized work that hurts quality</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Languages & Technical Stack -->
+    <section id="stack" class="section">
+      <div class="section-label">04 // TOOLKIT</div>
+      <h2 class="section-heading">Languages &amp; Technical Stack</h2>
+
+      <div class="two-grid">
+        <article class="card">
+          <h3>Spoken Languages</h3>
+
+          <div class="lang-row">
+            <strong>Arabic</strong>
+            <span>Native</span>
+          </div>
+          <p class="muted">Fluent reading, writing, and academic communication</p>
+
+          <div class="lang-row">
+            <strong>English</strong>
+            <span>Technical &amp; Academic</span>
+          </div>
+          <p class="muted">Reading documentation, code, and course materials</p>
+        </article>
+
+        <article class="card">
+          <h3>Core Tech &amp; Tools</h3>
+          <div class="chips stack-chips">
+            <span>Python</span>
+            <span>C++</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>SQL</span>
+            <span>Matplotlib</span>
+            <span>Data Science</span>
+            <span>Machine Learning</span>
+            <span>Expert Systems</span>
+            <span>PowerShell</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Crafted with pure HTML5 &amp; CSS3 • Hoda Mohammed © 2026</p>
+  </footer>
+
+</body>
+</html>

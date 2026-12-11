@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmoud El-safy (Lee) | Data Science &amp; Full-Stack CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+
+
+  <style>
+    /* =========================================
+   VARIABLES & RESET
+========================================= */
+:root {
+  --bg-main: #090A0F;
+  --bg-card: rgba(19, 21, 29, 0.72);
+  --bg-card-hover: rgba(26, 29, 40, 0.9);
+  --border-subtle: rgba(39, 42, 56, 0.14);
+  --border-glow: rgba(212, 175, 55, 0.45);
+  --text-primary: #F8FAFC;
+  --text-secondary: #9CA3AF;
+  --accent-cyan: #D4AF37;
+  --accent-emerald: #10B981;
+  --accent-purple: #F3D078;
+  --accent-red: #D4AF37;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+}
+
+code {
+  font-family: var(--font-mono);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--accent-cyan);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  font-size: 0.85em;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+/* =========================================
+   AMBIENT ANIMATED BACKGROUND
+========================================= */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+  z-index: -2;
+  mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 90%);
+}
+
+.bg-glow {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.25;
+  z-index: -1;
+  animation: driftGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-1 {
+  background: var(--accent-cyan);
+  top: -100px;
+  left: -80px;
+}
+
+.glow-2 {
+  background: var(--accent-emerald);
+  bottom: 5%;
+  right: -80px;
+  animation-delay: -6s;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px);
+  background: rgba(9, 13, 22, 0.78);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-cyan);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   HERO SECTION & PHOTO FRAME
+========================================= */
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 5rem 0 4rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #2DD4BF;
+  font-size: 0.84rem;
+  font-weight: 500;
+  margin-bottom: 1.3rem;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulseRing 2s infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent-cyan), var(--accent-emerald), var(--accent-purple));
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 6s linear infinite;
+}
+
+.alias {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--accent-cyan);
+}
+
+.hero-bio {
+  margin-top: 1.2rem;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  max-width: 60ch;
+}
+
+.hero-bio strong {
+  color: var(--text-primary);
+}
+
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.95rem 0.75rem;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+}
+
+.stat-num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Photo Container */
+.hero-photo-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-ring {
+  position: relative;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  padding: 5px;
+  background: conic-gradient(from 0deg, var(--accent-cyan), var(--accent-emerald), var(--accent-purple), var(--accent-cyan));
+  animation: spinBorder 8s linear infinite;
+  box-shadow: 0 0 45px rgba(212, 175, 55, 0.25);
+}
+
+.photo-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #090A0F;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Counter-rotate so content stays upright while ring spins */
+  animation: spinBorderReverse 8s linear infinite;
+}
+
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+}
+
+.photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+  padding: 1rem;
+}
+
+.photo-fallback span {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  line-height: 1;
+}
+
+.photo-fallback small {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.floating-badge {
+  position: absolute;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid var(--border-glow);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  z-index: 3;
+  animation: floatBob 4s ease-in-out infinite;
+}
+
+.badge-top {
+  top: 12px;
+  right: 0;
+}
+
+.badge-bottom {
+  bottom: 14px;
+  left: 0;
+  animation-delay: -2s;
+}
+
+/* =========================================
+   SECTIONS & CARDS
+========================================= */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.08em;
+}
+
+.section-header h2 {
+  font-size: 1.9rem;
+  margin-top: 0.25rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 1.65rem;
+  backdrop-filter: blur(10px);
+}
+
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  background: var(--bg-card-hover);
+  border-color: var(--border-glow);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Timeline / Current Chapter */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.card-icon {
+  font-size: 1.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.card h3 {
+  font-size: 1.18rem;
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.project-type {
+  color: var(--accent-emerald);
+}
+
+.project-year {
+  color: var(--text-secondary);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.1rem;
+}
+
+.tags span {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Love vs Hate */
+.dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+
+.accent-green {
+  color: var(--accent-emerald);
+  margin-right: 0.4rem;
+}
+
+.accent-red {
+  color: var(--accent-red);
+  margin-right: 0.4rem;
+}
+
+.styled-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.styled-list li {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border-subtle);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.love-card .styled-list li:hover {
+  border-left-color: var(--accent-emerald);
+  color: var(--text-primary);
+}
+
+.hate-card .styled-list li:hover {
+  border-left-color: var(--accent-red);
+  color: var(--text-primary);
+}
+
+.styled-list strong {
+  color: var(--text-primary);
+}
+
+/* Languages & Skills */
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+}
+
+.lang-item {
+  margin-top: 1.2rem;
+}
+
+.lang-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  margin-bottom: 0.45rem;
+}
+
+.lang-level {
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: var(--target-width);
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
+  border-radius: 999px;
+  transform-origin: left;
+  animation: growBar 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.skill-pills span {
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.skill-pills span:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* Footer */
+.footer {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+/* =========================================
+   PURE-CSS KEYFRAME ANIMATIONS
+========================================= */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-down {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: fadeDown 0.7s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+.delay-5 { animation-delay: 0.7s; }
+.delay-6 { animation-delay: 0.85s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spinBorder {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinBorderReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes shimmerText {
+  to { background-position: 200% center; }
+}
+
+@keyframes growBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes driftGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.12); }
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+========================================= */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 3.5rem;
+  }
+
+  .hero-bio {
+    margin-inline: auto;
+  }
+
+  .timeline-grid,
+  .projects-grid,
+  .dual-grid,
+  .skills-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-links {
+    display: none;
+  }
+
+  .quick-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo-ring {
+    width: 240px;
+    height: 240px;
+  }
+}
+  
+    .back-team-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 9999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #F3D078 !important;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .back-team-btn:hover {
+      background: linear-gradient(135deg, #D4AF37, #F3D078);
+      color: #090A0F !important;
+      transform: translateY(-1px);
+    }
+
+  </style>
+
+
+
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-1" aria-hidden="true"></div>
+  <div class="bg-glow glow-2" aria-hidden="true"></div>
+
+  <header class="navbar animate-fade-down">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">&lt;Mahmoud<span>.dev</span> /&gt;</a>
+      <nav class="nav-links">
+        <a href="#life">Current Chapter</a>
+        <a href="#projects">Projects</a>
+        <a href="#vibe">Love &amp; Hate</a>
+        <a href="#skills">Skills &amp; Languages</a>
+              <a href="../index.html#team" class="back-team-btn">&larr; Back to Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO / IDENTITY -->
+    <section class="hero">
+      <div class="hero-content animate-fade-up delay-1">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          2nd-Year Data Science Undergrad &bull; Open to Opportunities
+        </div>
+        <h1>
+          Mahmoud Mohamed<br />
+          <span class="gradient-text">El-safy Hashem</span>
+        </h1>
+        <p class="alias">Also known as <strong>Lee</strong> &bull; 21 Years Old (Born Nov 10, 2005) &bull; Egypt</p>
+        <p class="hero-bio">
+          Data Science student at <strong>Helwan International Technological University</strong>, full-stack &amp; AI application builder, hardware tinkerer, and former freelance translator. I turn raw data, local LLMs, and clean modular code into practical systems.
+        </p>
+
+        <div class="quick-stats">
+          <div class="stat-box">
+            <span class="stat-num">21</span>
+            <span class="stat-label">Years Old</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">2</span>
+            <span class="stat-label">Languages</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">12-Person</span>
+            <span class="stat-label">DB Team Lead</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">B2</span>
+            <span class="stat-label">EF SET English</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrapper animate-fade-up delay-2">
+        <div class="photo-ring">
+             <div class="photo-frame">
+            <img src="../assets/team/mahmoud-elsafy.jpeg" alt="Mahmoud Mohamed El-safy Hashem" class="profile-img" />
+            <div class="photo-fallback">
+              <span>ME</span>
+              <small>Photo not found in folder</small>
+            </div>
+          </div>     
+        </div>
+        <div class="floating-badge badge-top">Python &bull; FastAPI &bull; SQL</div>
+        <div class="floating-badge badge-bottom">Ollama LLMs &bull; Arduino</div>
+      </div>
+    </section>
+
+    <!-- HOW LIFE IS GOING -->
+    <section id="life" class="section animate-fade-up delay-3">
+      <div class="section-header">
+        <span class="section-tag">01 // STATUS</span>
+        <h2>How Life Is Going Right Now</h2>
+      </div>
+      <div class="timeline-grid">
+        <article class="card hover-lift">
+          <div class="card-icon">&#127891;</div>
+          <h3>2nd Year in Data Science</h3>
+          <p>
+            Studying Data Science at <strong>Helwan International Technological University</strong>—diving deep into machine learning, relational databases, AI programming, and digital logic circuits.
+          </p>
+        </article>
+
+        <article class="card hover-lift">
+          <div class="card-icon">&#128188;</div>
+          <h3>Hustling Studies &amp; Work</h3>
+          <p>
+            Balancing an external job alongside university lectures and labs, sharpening time management while shipping real software and hardware projects on deadline.
+          </p>
+        </article>
+
+        <article class="card hover-lift">
+          <div class="card-icon">&#129309;</div>
+          <h3>Leading a 12-Person DB Build</h3>
+          <p>
+            Architecting and partitioning a full PostgreSQL / Supabase Transportation Management System into 12 standalone modules so every teammate can collaborate cleanly.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS & EXPERIENCE -->
+    <section id="projects" class="section animate-fade-up delay-4">
+      <div class="section-header">
+        <span class="section-tag">02 // WORK &amp; BUILDS</span>
+        <h2>Projects &amp; Experience</h2>
+      </div>
+      <div class="projects-grid">
+        <article class="card project-card hover-lift">
+          <div class="project-top">
+            <span class="project-type">Full-Stack AI App</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>Finance Buddy</h3>
+          <p>
+            Personal finance assistant web app featuring a dark/light ChatGPT-style interface, file attachments, a Python FastAPI backend, local Ollama LLM integration (<code>qwen</code> &amp; <code>llama3</code>), and Supabase PostgreSQL storage.
+          </p>
+          <div class="tags">
+            <span>Python</span><span>FastAPI</span><span>Ollama</span><span>Supabase</span><span>HTML/CSS/JS</span>
+          </div>
+        </article>
+
+        <article class="card project-card hover-lift">
+          <div class="project-top">
+            <span class="project-type">Database Engineering</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>Transportation Management System (TMS)</h3>
+          <p>
+            Relational database schema, seed data, and automated triggers built in PostgreSQL &amp; Supabase, cleanly split into 12 independent modules for a 12-student engineering team.
+          </p>
+          <div class="tags">
+            <span>PostgreSQL</span><span>Supabase</span><span>Triggers</span><span>Modular SQL</span>
+          </div>
+        </article>
+
+        <article class="card project-card hover-lift">
+          <div class="project-top">
+            <span class="project-type">Machine Learning</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>E-Commerce RFM Segmentation</h3>
+          <p>
+            Customer segmentation pipeline using log transforms, <code>StandardScaler</code>, and K-Means clustering across four monetary-ranked tiers, served via FastAPI.
+          </p>
+          <div class="tags">
+            <span>scikit-learn</span><span>NumPy</span><span>K-Means</span><span>FastAPI</span>
+          </div>
+        </article>
+
+        <article class="card project-card hover-lift">
+          <div class="project-top">
+            <span class="project-type">Embedded &amp; Digital Logic</span>
+            <span class="project-year">2026</span>
+          </div>
+          <h3>Arduino Irrigation &amp; Gray-to-Binary Circuit</h3>
+          <p>
+            Built an Arduino Uno R3 automated soil-moisture pump system in C++, plus a breadboard 4-bit Gray-code-to-binary converter using CD4070 &amp; 74HC86N XOR ICs.
+          </p>
+          <div class="tags">
+            <span>Arduino Uno R3</span><span>C++</span><span>CD4070 / 74HC86N</span><span>Digital Logic</span>
+          </div>
+        </article>
+
+        <article class="card project-card hover-lift">
+          <div class="project-top">
+            <span class="project-type">Linguistics &amp; Freelance</span>
+            <span class="project-year">2025 – 2026</span>
+          </div>
+          <h3>Freelance Translator &amp; Arabic Speech Data</h3>
+          <p>
+            Worked as an English&ndash;Arabic translator (ProZ.com / USA Translate workflows) and contributed to simulated call-center audio datasets covering Arabic language variations.
+          </p>
+          <div class="tags">
+            <span>EN &harr; AR Translation</span><span>Localization</span><span>Speech Datasets</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHAT I LOVE VS WHAT I HATE -->
+    <section id="vibe" class="section animate-fade-up delay-5">
+      <div class="section-header">
+        <span class="section-tag">03 // PERSONALITY</span>
+        <h2>What I Love &amp; What I Hate</h2>
+      </div>
+      <div class="dual-grid">
+        <div class="card love-card hover-lift">
+          <h3><span class="accent-green">&#10004;</span> Things I Love</h3>
+          <ul class="styled-list">
+            <li><strong>Clean, Modular Code:</strong> Separating HTML, CSS, JS, and SQL into neat, standalone files.</li>
+            <li><strong>Local AI &amp; Data Pipelines:</strong> Running local LLMs with Ollama and training ML models in Python.</li>
+            <li><strong>Hands-On Electronics:</strong> Wiring breadboards, XOR gates, sensors, and Arduino microcontrollers.</li>
+            <li><strong>AI Video &amp; Visual Design:</strong> Experimenting with generative video concepts and commercial visuals.</li>
+            <li><strong>Anime &amp; Music:</strong> Watching <em>Naruto</em> &amp; <em>Regular Show</em>, and vibing to Travis Scott.</li>
+          </ul>
+        </div>
+
+        <div class="card hate-card hover-lift">
+          <h3><span class="accent-red">&#10006;</span> Things I Hate</h3>
+          <ul class="styled-list">
+            <li><strong>Spaghetti Monolith Files:</strong> Dumping thousands of unorganized lines into a single file.</li>
+            <li><strong>Blinding Bright-Only UIs:</strong> Interfaces without a sleek, eye-friendly dark mode.</li>
+            <li><strong>Broken Database Dependencies:</strong> Uncoordinated team schemas that break on the first query.</li>
+            <li><strong>Repetitive Manual Busywork:</strong> Anything that a clean Python script or trigger could automate.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANGUAGES & TECHNICAL SKILLS -->
+    <section id="skills" class="section animate-fade-up delay-6">
+      <div class="section-header">
+        <span class="section-tag">04 // TOOLKIT</span>
+        <h2>Languages &amp; Technical Stack</h2>
+      </div>
+
+      <div class="skills-layout">
+        <div class="card hover-lift">
+          <h3>Spoken Languages (2)</h3>
+          <div class="lang-item">
+            <div class="lang-head">
+              <span>Arabic</span>
+              <span class="lang-level">Native</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="--target-width: 100%;"></div>
+            </div>
+          </div>
+
+          <div class="lang-item">
+            <div class="lang-head">
+              <span>English</span>
+              <span class="lang-level">Upper Intermediate (B2 &bull; EF SET Certified)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="--target-width: 82%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hover-lift">
+          <h3>Core Tech &amp; Tools</h3>
+          <div class="skill-pills">
+            <span>Python</span>
+            <span>NumPy &amp; scikit-learn</span>
+            <span>FastAPI</span>
+            <span>PostgreSQL &amp; Supabase</span>
+            <span>HTML5 &amp; CSS3</span>
+            <span>Ollama (qwen / llama3)</span>
+            <span>C++ (Arduino)</span>
+            <span>Digital Logic ICs</span>
+            <span>Power BI</span>
+            <span>Excel, Word &amp; PowerPoint</span>
+            <span>VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Crafted with pure HTML5 &amp; CSS3 &bull; Mahmoud Mohamed El-safy Hashem (Lee) &copy; 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

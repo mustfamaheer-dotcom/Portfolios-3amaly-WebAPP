@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Ramadan Ali Ahmed | Portifolios</title>
+    <style>
+        :root {
+            --primary-blue: #D4AF37;
+            --primary-purple: #F3D078;
+            --secondary-cyan: #2DD4BF;
+            --secondary-teal: #10B981;
+            --secondary-indigo: #D4AF37;
+            --bg-dark: #090A0F;
+            --bg-surface: #13151D;
+            --border-color: #272A38;
+            --text-muted: #9CA3AF;
+            --text-main: #F8FAFC;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .cv-container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-main);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary-blue);
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--primary-blue);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(243, 208, 120, 0.08));
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-position: center 15%;
+            flex-shrink: 0;
+            object-fit: cover;
+            border: 3px solid transparent;
+            background: linear-gradient(var(--bg-dark), var(--bg-dark)) padding-box,
+                        linear-gradient(135deg, var(--primary-blue), var(--primary-purple)) border-box;
+        }
+
+        .header-info .subtitle-top {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--secondary-cyan);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .header-info h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .header-info .job-title {
+            font-size: 16px;
+            color: var(--text-muted);
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h2 {
+            color: var(--primary-blue);
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-list p {
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+
+        .info-list p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-list strong {
+            color: var(--text-main);
+        }
+
+        .exp-item {
+            border-left: 2px solid var(--primary-purple);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-item h3 {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .exp-item .exp-date {
+            font-size: 13px;
+            color: var(--secondary-cyan);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .tag.tech {
+            border-color: var(--secondary-cyan);
+            color: var(--secondary-cyan);
+        }
+
+        .tag.soft {
+            border-color: var(--secondary-teal);
+            color: var(--secondary-teal);
+        }
+
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .grid-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        <nav class="top-nav">
+            <a href="../index.html#team" class="back-btn">&larr; Back to Team</a>
+        </nav>
+
+        <header class="header">
+            <img src="../assets/team/mohamed-ramadan.jpeg" alt="Mohamed Ramadan Ali Ahmed" class="profile-pic">
+            <div class="header-info">
+                <p class="subtitle-top">Team Member Profile</p>
+                <h1>Mohamed Ramadan Ali Ahmed</h1>
+                <p class="job-title">Data Science Student | Second Year</p>
+            </div>
+        </header>
+
+        <section class="card">
+            <h2>About &amp; Career Objective</h2>
+            <p>A student interested in programming, data analysis, and web development. I aim to develop my skills and gain practical experience.</p>
+        </section>
+
+        <div class="grid-section">
+            <section class="card info-list">
+                <h2>Personal Information</h2>
+                <p><strong>Name:</strong> Mohamed Ramadan Ali Ahmed</p>
+                <p><strong>Location:</strong> Giza, Egypt</p>
+                <p><strong>Email:</strong> Mohamed.ramadan27@icloud.com</p>
+            </section>
+
+            <section class="card info-list">
+                <h2>Education</h2>
+                <p><strong>University:</strong> Helwan International Technological University</p>
+                <p><strong>Department:</strong> Data Science</p>
+                <p><strong>Study Year:</strong> Second Year</p>
+                <p><strong>Graduation:</strong> 2029</p>
+            </section>
+        </div>
+
+        <div class="grid-section">
+            <section class="card">
+                <h2>Soft Skills</h2>
+                <div class="skills-tags">
+                    <span class="tag soft">Teamwork</span>
+                    <span class="tag soft">Communication</span>
+                    <span class="tag soft">Problem Solving</span>
+                    <span class="tag soft">Time Management</span>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Technical Skills</h2>
+                <div class="skills-tags">
+                    <span class="tag tech">HTML</span>
+                    <span class="tag tech">CSS</span>
+                    <span class="tag tech">Python</span>
+                    <span class="tag tech">SQL</span>
+                    <span class="tag tech">Database</span>
+                    <span class="tag tech">Microsoft Excel</span>
+                </div>
+            </section>
+        </div>
+
+        <div class="grid-section">
+            <section class="card">
+                <h2>Projects</h2>
+                <div class="skills-tags">
+                    <span class="tag">3D Printer</span>
+                    <span class="tag">Finance Assistance</span>
+                    <span class="tag">Smart Parking</span>
+                </div>
+            </section>
+
+            <section class="card info-list">
+                <h2>Training &amp; Languages</h2>
+                <p><strong>Training Course:</strong> 3D Printer (IDITA)</p>
+                <p><strong>Languages:</strong> Arabic (Native) &bull; English (Beginner)</p>
+            </section>
+        </div>
+
+        <section class="card">
+            <h2>Work Experience</h2>
+            <p>Entry-level student with no formal work experience yet. Interested in gaining practical experience through training and projects.</p>
+        </section>
+    </div>
+
+</body>
+</html>
